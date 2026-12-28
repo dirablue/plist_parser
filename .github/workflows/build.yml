@@ -32,13 +32,9 @@ jobs:
         run: dart format . --set-exit-if-changed
 
       - name: Run tests
-        run: flutter test --coverage
-
-      - name: Install coverage tools
-        run: dart pub global activate coverage
-
-      - name: Generate LCOV report
-        run: dart pub global run coverage:format_coverage --lcov --in=coverage --out=coverage/lcov.info --packages=.dart_tool/package_config.json --report-on=lib
+        run: |
+          rm -rf coverage
+          flutter test --coverage
 
       - name: Generate HTML coverage report
         run: |
