@@ -44,7 +44,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y lcov
-          genhtml coverage/lcov.info -o coverage/html --title "Plist Parser Coverage Report" --ignore-errors unmapped,inconsistent
+          genhtml coverage/lcov.info -o coverage/html --title "Plist Parser Coverage Report" --ignore-errors unmapped,inconsistent,range
 
       - name: Display coverage summary
         run: |
